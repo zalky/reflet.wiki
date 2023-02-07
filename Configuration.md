@@ -104,6 +104,20 @@ with a set of unique attributes:
     (db/new-db db #{:kr.domain/uuid :system/uuid :view/uuid :js/uuid}))
 ```
 
+### Development and Production Builds
+
+The example client extends the basic example described in this
+document to generate two builds:
+
+1. Development build: contains Reflet debugger and Re-frame-10x
+2. Production build: no debugger or Re-frame-10x
+
+The relevant files would be:
+
+- [`client_dev.cljs`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client_dev.cljs)
+- [`client.cljs`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client.cljs)
+- [`shadow-cljs.edn`](https://github.com/zalky/reflet/blob/main/shadow-cljs.edn)
+
 ### SLF4J Warnings
 
 This is not specific to Reflet, but depending on the version of
