@@ -56,7 +56,7 @@ same approach you would use to provide React for
 [Re-frame](https://github.com/day8/re-frame) will also work for
 Reflet.
 
-See [[Configuration|the additional notes]] on how to configure the
+See [[the additional notes|Configuration]] on how to configure the
 debugger for development.
 
 ## Resources

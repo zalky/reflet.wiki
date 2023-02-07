@@ -301,7 +301,7 @@ Above, the `:player/self` ref is used to store the current state of
 the audio player as a graph entity in the Re-frame db. `db/assoc-inn`
 is one of several graph mutation functions that can be used in event
 handlers. The multi-model db, and the full set of db mutation
-functions are discussed in detail [[Multi Model DB|here]].
+functions are discussed in detail [[here|Multi Model DB]].
 
 With this event handler defined, you can then subscribe to reactive
 changes in the graph data:
@@ -325,7 +325,7 @@ changes in the graph data:
 ```
 
 `f/reg-pull` and the graph query API are discussed in more detail
-[[Graph Queries|here]], but for now the most important thing to note
+[[here|Graph Queries]], but for now the most important thing to note
 is that the `:player/self` ref is the only thing that is passed around
 to complete the reactive loop. Thus references become the parameters
 that connect your application together. Combined with the semantics of
@@ -399,13 +399,13 @@ And because they are simply unique ids, they can be used almost
 anywhere, not just for graph data and queries.
 
 This exact principle that works with references to app state, can be
-applied to [[Mutable State|references to mutable JS objects or DOM
-elements]]. In fact, most aspects of your component API will benefit
-from this kind of `with-ref` parameterization. Obviously there is
-still a place for regular inline parameters, like setting a feature
-flag on a component, or a declarative spec. But lifecycle management
-and resource access (immutable or mutable) are typically what drive
-API complexity.
+applied to [[references to mutable JS objects or DOM elements|Mutable
+State]]. In fact, most aspects of your component API will benefit from
+this kind of `with-ref` parameterization. Obviously there is still a
+place for regular inline parameters, like setting a feature flag on a
+component, or a declarative spec. But lifecycle management and
+resource access (immutable or mutable) are typically what drive API
+complexity.
 
 Reinforcing just how helpful `with-ref` can be for API design, is the
 powerful debugging paradigm that emerges almost for free with the use
