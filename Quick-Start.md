@@ -53,10 +53,11 @@ The entry point to Reflet is the `with-ref` macro:
          ...)])))
 ```
 
-This macro generates unique references that can be used as ids or
-names almost anywhere in your Re-frame application. Here, we pass the
-`self` reference to both the `::graph-query` subscription and the
-dispatched `::toggle` event. The reference will look something like:
+The `with-ref` macro generates unique references that can be used as
+ids or names almost anywhere in your Re-frame application. Here we
+generate three, and pass the `self` reference to both the
+`::graph-query` subscription and the dispatched `::toggle` event. The
+reference will look something like:
 
 ```clj
 [:cmp/uuid #uuid "bf8cc02d-271d-4779-843c-e3829f800cb6"]
@@ -193,7 +194,12 @@ more complex, hierarchical behaviours. You can find more on FSMs in
 the [[Finite State Machines]] document.
 
 In addition to FSMs, stateful JS interop or DOM manipulations can be
-made simpler by using references to access mutable state:
+made simpler by using references to access mutable state. Recall that
+besides the `self` reference, the `with-ref` in our widget component
+created two other references.
+
+These can be used in interop methods to register and retrieve mutable
+state:
 
 ```clj
 (require '["js-library" :as constructor])
@@ -218,12 +224,9 @@ made simpler by using references to access mutable state:
       ...)))
 ```
 
-You can read more about Reflet's interop features in the [[Mutable
-State]] document.
-
-Each of the features described in this Quick Start are described in
-more detail in the feature documentation. But it is the humble
-reference that connects all the facets of your application
+This and all the other features described in this Quick Start are
+described in more detail in the feature documentation. But it is the
+humble reference that connects all the facets of your application
 together.
 
 This pays dividends not in the esoteric sense of a "unified approach",

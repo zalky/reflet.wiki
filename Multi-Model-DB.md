@@ -292,7 +292,7 @@ entry and points directly to a join.
 
 Link entries can be cardinality one or many, and you can use them in
 event handlers and queries to access graph data (more on that in the
-[[Queries]] document).
+[[Graph Queries]] document).
 
 For example, you could add a link entry to a global list of favourite
 tracks:

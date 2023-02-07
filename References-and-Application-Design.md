@@ -59,7 +59,7 @@ With an understanding of references, we can turn our attention back to
 ## `with-ref`
 
 Consider the
-[`reflet.client.ui/player`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client/ui/player.cljs#L71-L84)
+[`reflet.client.ui/player`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client/ui/player.cljs#L72-L85)
 audio component in the Reflet example client:
 
 ```clj
