@@ -3,9 +3,8 @@ Reflet configuration is fairly straight forward. A fully functioning
 system, minus the debugger, can be configured in a single event.
 
 At minimum this event must provide the Reflet graph db with a set of
-unique attributes (see the [References and Application
-Design](References-and-Application-Design.md) and the [Multi Model
-DB](Multi-Model-DB.md) documents to see what unique attributes are and
+unique attributes (see the [[References and Application Design]] and
+the [[Multi Model DB]] documents to see what unique attributes are and
 how they are used).
 
 Reflet already provides an event handler that does this,
@@ -251,6 +250,6 @@ in your `deps.edn` to try it out:
 
 ---
 
-**Next**: [References and Application Design](References-and-Application-Design.md)
+**Next**: [[References and Application Design]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

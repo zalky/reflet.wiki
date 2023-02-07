@@ -154,5 +154,5 @@ In db entities:
 
 ---
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]
 

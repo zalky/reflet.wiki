@@ -24,12 +24,12 @@ required:
 [:focus/id #uuid "1a9785dc-1ef2-4eed-8342-01fe76367bd1])
 ```
 
-However, if you want a reference to participate in _graph data_,
-then the Reflet db needs to be configured to work with the unique
-attribute in the reference. The Reflet db is schema-less, so the set
-of unique attributes is defined via a configuration map when you first
-initialize the Reflet db. See the [Configuration](Configuration.md)
-document for more details.
+However, if you want a reference to participate in _graph data_, then
+the Reflet db needs to be configured to work with the unique attribute
+in the reference. The Reflet db is schema-less, so the set of unique
+attributes is defined via a configuration map when you first
+initialize the Reflet db. See the [[Configuration]] document for more
+details.
 
 Once an attribute has been configured for graph data, these
 references implicitly assert the existence of one and only one
@@ -82,8 +82,8 @@ symbol or keyword in a binding vector, a reference will be added to
 `props` at that attribute. The semantics are almost the inverse of
 Clojure map destructuring. Also, each unique attribute is associated
 with an [extensible reference value
-type](Advanced-Usage.md#unique-value), the default type being
-`cljs.core/UUID`.
+type](https://github.com/zalky/reflet/wiki/Advanced-Usage#unique-value),
+the default type being `cljs.core/UUID`.
 
 In this example, the `with-ref` asserts that the `props` map should
 have _at least_ the following attributes:
@@ -135,10 +135,9 @@ Cleanup behaviour is extensible, and specific to the unique attribute
 that participates in the reference. The default built-in behaviour is
 to remove any associated entity in the multi-model db. There are also
 special behaviours predefined for `:js/uuid` and `:el/uuid`
-references, which is discussed in more detail in the [Mutable
-State](Mutable-State.md) document. Also, see the [Advanced
-Usage](Advanced-Usage.md) document for how to extend your own cleanup
-methods.
+references, which is discussed in more detail in the [[Mutable State]]
+document. Also, see the [[Advanced Usage]] document for how to extend
+your own cleanup methods.
 
 References that were _not_ created by any `with-ref` are never cleaned
 up and considered _persistent_. You can force `with-ref` to create
@@ -302,7 +301,7 @@ Above, the `:player/self` ref is used to store the current state of
 the audio player as a graph entity in the Re-frame db. `db/assoc-inn`
 is one of several graph mutation functions that can be used in event
 handlers. The multi-model db, and the full set of db mutation
-functions are discussed in detail [here](Multi-Model-DB.md).
+functions are discussed in detail [[Multi Model DB|here]].
 
 With this event handler defined, you can then subscribe to reactive
 changes in the graph data:
@@ -325,13 +324,13 @@ changes in the graph data:
        [:div (:kr.track/name track)]])))
 ```
 
-`f/reg-pull` and the query API are discussed in more detail
-[here](Graph-Queries.md), but for now the most important thing to
-note is that the `:player/self` ref is the only thing that is passed
-around to complete the reactive loop. Thus references become the
-parameters that connect your application together. Combined with the
-semantics of `with-ref` behaviour, this encourages pluggable
-components and excellent APIs.
+`f/reg-pull` and the graph query API are discussed in more detail
+[[Graph Queries|here]], but for now the most important thing to note
+is that the `:player/self` ref is the only thing that is passed around
+to complete the reactive loop. Thus references become the parameters
+that connect your application together. Combined with the semantics of
+`with-ref` behaviour, this encourages pluggable components and
+excellent APIs.
 
 To see this more clearly, consider how a parent component might extend
 the functionality of `player`:
@@ -400,18 +399,17 @@ And because they are simply unique ids, they can be used almost
 anywhere, not just for graph data and queries.
 
 This exact principle that works with references to app state, can be
-applied to [references to mutable JS objects or DOM
-elements](Mutable-State.md). In fact, most aspects of your component
-API will benefit from this kind of `with-ref`
-parameterization. Obviously there is still a place for regular inline
-parameters, like setting a feature flag on a component, or a
-declarative spec. But lifecycle management and resource access
-(immutable or mutable) are typically what drive API complexity.
+applied to [[Mutable State|references to mutable JS objects or DOM
+elements]]. In fact, most aspects of your component API will benefit
+from this kind of `with-ref` parameterization. Obviously there is
+still a place for regular inline parameters, like setting a feature
+flag on a component, or a declarative spec. But lifecycle management
+and resource access (immutable or mutable) are typically what drive
+API complexity.
 
 Reinforcing just how helpful `with-ref` can be for API design, is the
 powerful debugging paradigm that emerges almost for free with the use
-of `with-ref`. See the [Debugging](Debugging.md) document for more
-info.
+of `with-ref`. See the [[Debugging]] document for more info.
 
 ## Attributes
 
@@ -427,8 +425,8 @@ that all the design patterns that use `with-ref` work out of the box:
 - `:el/uuid` for DOM element references
 
 But you might end up defining your own. In fact you almost certainly
-will for your domain data. See the [Configuration](Configuration.md)
-for how to do this.
+will for your domain data. See the [[Configuration]] for how to do
+this.
 
 Just keep in mind that the debugger was implemented using the default
 set of unique attributes. Therefore _when loaded_, the debugger will
@@ -561,6 +559,6 @@ could be resolved by simply using component invocation on the
 
 ---
 
-**Next**: [Multi Model DB](Multi-Model-DB.md)
+**Next**: [[Multi Model DB]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

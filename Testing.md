@@ -69,6 +69,6 @@ test fixtures run every time they are dereferenced.
 
 --- 
 
-**Next**: [Advanced Usage](Advanced-Usage.md)
+**Next**: [[Advanced Usage]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

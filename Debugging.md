@@ -39,7 +39,7 @@ j`:
 </p>
 
 The hotkey character `j` is configurable as described in the
-[Configuration](Configuration.md) document.
+[[Configuration]] document.
 
 Each purple marker indicates a `with-ref` at that point in the DOM
 tree. Multiple overlapping `with-ref`s are collected together into one
@@ -189,11 +189,11 @@ lens. A ref participates in events in two ways:
 
 Each event trace in the lens has associated with it the db `t` at
 which the event occurred. This also corresponds with the `t` given in
-the query and FSM lenses. Recall from the [Multi Model
-DB](Multi-Model-DB.md) document that this `t` is monotonically
-increasing, _but not necessarily contiguous_. It is normal to see
-jumps in `t` between events that may have happened sequentially. _Do
-not rely on `t` increasing contiguously_.
+the query and FSM lenses. Recall from the [[Multi Model DB]] document
+that this `t` is monotonically increasing, _but not necessarily
+contiguous_. It is normal to see jumps in `t` between events that may
+have happened sequentially. _Do not rely on `t` increasing
+contiguously_.
 
 ## Query Lens
 
@@ -284,6 +284,6 @@ toggles the purple `with-ref` markers. In contrast, once open, the
 debugger panels persist until closed.
 
 --- 
-**Next**: [Testing](Testing.md)
+**Next**: [[Testing]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

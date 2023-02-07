@@ -148,8 +148,8 @@ subscriptions:
     (get db ::flag)))
 ```
 
-In the [Graph Queries](Graph-Queries.md) document we will
-see how to define queries for the graph data.
+In the [[Graph Queries]] document we will see how to define queries
+for the graph data.
 
 ### `assoc-inn` and `update-inn`  <a name="assoc-inn-update-inn"></a>
 
@@ -291,8 +291,8 @@ The `:active/user` entry, which is not a reference, is called a link
 entry and points directly to a join.
 
 Link entries can be cardinality one or many, and you can use them in
-event handlers and queries to access graph data (more on that in
-the [Queries](Graph-Queries.md) document).
+event handlers and queries to access graph data (more on that in the
+[[Queries]] document).
 
 For example, you could add a link entry to a global list of favourite
 tracks:
@@ -391,7 +391,7 @@ mutation. This enables two things:
 
 2. The Reflet debugger uses the db tick, `t`, to help you understand
    the sequence of events, query updates and FSM transitions. See the
-   [Debugging](Debugging.md) document for more.
+   [[Debugging]] document for more.
 
 Just do not rely on `t` to increase contiguously.
 
@@ -446,6 +446,6 @@ make _persistent_ references.
 
 ---
 
-**Next**: [Graph Queries](Graph-Queries.md)
+**Next**: [[Graph Queries]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

@@ -135,8 +135,7 @@ Transitioning to a `:stop` state will halt the implementation, and
 leave the FSM in that state. The FSM implementation does not do any
 cleanup of app state. Cleanup depends on the `:ref` reference and the
 reactive context of its associated `with-ref`, as described in the
-[References and Application
-Design](References-and-Application-Design.md) document.
+[[References and Application Design]] document.
 
 ### Lifecycles and Subscriptions <a name="lifecycles"></a>
 
@@ -651,6 +650,6 @@ examples in the `reflet.client.ui.player.impl` and
 
 ---
     
-**Next**: [Mutable State](Mutable-State.md)
+**Next**: [[Mutable State]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

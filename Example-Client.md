@@ -54,6 +54,6 @@ changes to the SASS, and automatically inject them into
 stop the bundler before proceeding with a rebase.
 
 ---
-**Next**: [General Development Tips](General-Development-Tips.md)
+**Next**: [[General Development Tips]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

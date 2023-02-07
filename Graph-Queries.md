@@ -21,8 +21,7 @@ To summarize, `reg-pull` supports the following operations:
 
 ## `reg-pull`
 
-Recall the graph music catalog from the [Multi Model
-DB](Multi-Model-DB.md) document:
+Recall the graph music catalog from the [[Multi Model DB]] document:
 
 ```clj
 {::db/data
@@ -226,8 +225,8 @@ To summarize, the root pull spec is always either a:
 
 ### Select a Link Entry <a name="select-link-entry"></a>
 
-Recall the data from the link entry example in the [Multi Model
-DB](Multi-Model-DB.md) document:
+Recall the data from the link entry example in the [[Multi Model DB]]
+document:
 
 ```clj
 {::db/data
@@ -676,6 +675,6 @@ the nature of the collection type.
 
 ---
 
-**Next**: [Finite State Machines](Finite-State-Machines.md)
+**Next**: [[Finite State Machines]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

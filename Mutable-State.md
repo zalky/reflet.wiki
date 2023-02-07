@@ -1,8 +1,7 @@
 
-The same design principles that were described in the [References and
-Application Design](References-and-Application-Design.md) document
-when applied to immutable app state, can be applied to mutable JS
-objects, or DOM elements.
+The same design principles that were described in the [[References and
+Application Design]] document when applied to immutable app state, can
+be applied to mutable JS objects, or DOM elements.
 
 ## JS Objects
 
@@ -156,8 +155,7 @@ component unmounts and the ref is cleaned up. In this case, the
 
 _Side note_: Calling `:destroy` is a _cleanup_ behaviour, and cleanup
 behaviours are properties of the ref's unique attribute (as explained
-in the [References and Application
-Design](References-and-Application-Design.md) document). In this case
+in the [[References and Application Design]] document). In this case
 the unique attribute is `:js/uuid`. With a different attribute, say
 `:cmp/uuid`, you could still register the object and retrieve it, but
 a different cleanup method would be called. When it comes to cleanup,
@@ -400,6 +398,6 @@ the unique attribute, in this case `:el/uuid`.
 
 ---
 
-**Next**: [Debugging](Debugging.md)
+**Next**: [[Debugging]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]

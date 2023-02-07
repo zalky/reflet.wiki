@@ -152,11 +152,9 @@ Warning: The same with-let is being used more than once in the same reactive con
 ```
 
 The semantics on how to avoid this warning are explained in the
-[References and Application
-Design](References-and-Application-Design.md) document. They are
-simple enough to follow, and so you don't really need to go beyond
-that. But if you really want to turn over the rock, it comes down to
-three things:
+[[References and Application Design]] document. They are simple enough
+to follow, and so you don't really need to go beyond that. But if you
+really want to turn over the rock, it comes down to three things:
 
 1. `with-ref` is implemented using `with-let` under the hood
 
@@ -219,6 +217,6 @@ different references.
 
 ---
 
-**Next**: [Example Client](Example-Client.md)
+**Next**: [[Example Client]]
 
-**Home**: [Home](Home.md)
+**Home**: [[Home]]
