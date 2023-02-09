@@ -325,7 +325,7 @@ entry and the new data:
                              :kr.track/album  [:system/uuid #uuid "b"]}
   [:system/uuid #uuid "t4"] {:system/uuid     #uuid "t4"
                              :kr/name         "Dolores"
-                             :kr.track/artist [:system/uuid #uuid "a"]
+                             :kr.track/artist [:system/uuid #uuid "d"]
                              :kr.track/album  [:system/uuid #uuid "b"]}
   [:system/uuid #uuid "d"]  {:system/uuid #uuid "d"
                              :kr/name     "Eddie Harris"}}}
@@ -356,7 +356,7 @@ with the other db mutation functions, like `mergen`, depending on the
 context.
 
 Both regular reference entries and link entries can be removed from
-the multi-model db using `db/dissocn`:
+the db using `db/dissocn`:
 
 ```clj
 (f/reg-event-db ::remove-stuff
@@ -370,9 +370,9 @@ after removing the artist in the above example, the `:kr.track/artist`
 ref in each track entity will still point to the removed
 artist. Ultimately the correct behaviour in this situation is context
 dependent, and so for now it is left to user code decide whether any
-cleanup is necessary, and how to do it. It is sufficient to note that
-entity references that do not resolve anywhere will not break queries
-and joins on them will return `nil` during de-normalization.
+cleanup is necessary, and how to do it. However, it should be noted
+that entity references that do not resolve anywhere will not break
+queries and joins on them will return `nil` during de-normalization.
 
 Finally, note that out of all the db mutation functions, only
 `db/mergen` and `db/assocn` normalize nested entity maps.
@@ -393,7 +393,7 @@ mutation. This enables two things:
    the sequence of events, query updates and FSM transitions. See the
    [[Debugging]] document for more.
 
-Just do not rely on `t` to increase contiguously.
+Just do not rely on or expect `t` to increase contiguously.
 
 ## Limitations <a name="limitations"></a>
 
@@ -422,8 +422,8 @@ fairly easy to work around, even for complex applications.
 
 ## The `:reflet.core/with-ref` Coeffect <a name="with-ref-coeffect"></a>
 
-If you need to generate references in your event handlers, do not use
-the `reflet.core/with-ref` macro, `reflet.db/random-ref` or
+If you need to generate references directly _in_ your event handlers,
+do not use the `reflet.core/with-ref` macro, `reflet.db/random-ref` or
 `cljs.core/random-uuid` directly. In order to keep your event handlers
 pure, use the `:reflet.core/with-ref` coeffect:
 

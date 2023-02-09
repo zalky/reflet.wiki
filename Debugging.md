@@ -80,7 +80,8 @@ appear in a condensed form, meaning that:
 [:cmp/uuid #uuid "b235f3f6-f529-4dc3-8583-5289e4d93625"]
 ```
 
-will be displayed using the last 8 characters of the UUID:
+will be displayed using the namespace or name of the unique attribute
+and the last 8 characters of the UUID:
 
 ```clj
 cmp@e4d93625
@@ -157,7 +158,7 @@ toggle:
     <img src="https://i.imgur.com/35K0ayL.jpg" title="zalky" align="center" width="400"/>
 </p>
 
-When nested collection is expanded horizontally within a panel, all
+When a nested collection is expanded vertically within a panel, all
 entity references are clickable and will open to other panels.
 
 However, you can also _right-click_ on the collection toggle button
@@ -205,12 +206,12 @@ query lens:
 </p>
 
 A ref participates in a query if it is reached at any point during
-query traversal. _Every graph query that is reactive to changes in the
-entity associated with the reference_ will show up in the Query lens.
+query traversal. _Every graph query that touched the entity associated
+with the reference_ will show up in the Query lens.
 
 Each trace will list:
 
-1. The db `t` at which the query was last updated
+1. The db `t` at which the query was last run (not a cached result)
 2. The query vector of the invoking subscription
 3. The result of the query
 

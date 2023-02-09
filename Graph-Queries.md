@@ -93,9 +93,9 @@ This has a number of benefits:
 1. How often a query runs is now an implementation detail. With
    regular re-frame subscriptions, each time you write a handler, you
    have to explicitly choose the reactive dependency on all or part of
-   the data to get the most efficient signal graph. Did you choose the
-   most specific subpath in the `db`? Is your subpath too general? You
-   must design every handler correctly, or it will run more than it
+   the data to get the most efficient query. Did you choose the most
+   specific subpath in the `db`? Is your subpath too general? You must
+   design every handler correctly, or it will run more than it
    should. With `reg-pull`, the implementation decides when queries
    are run, so you can't make a mistake.
 

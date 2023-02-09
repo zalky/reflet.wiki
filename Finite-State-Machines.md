@@ -603,11 +603,13 @@ between FSMs:
    clause
 
 The snippet above demonstrates the first approach. The full example in
-the `reflet.client.ui.workflow.impl` namespace uses both.
+the
+[`reflet.client.ui.workflow.impl`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client/ui/workflow/impl.cljs)
+namespace uses both.
 
-In either case, all you really need to do is pass the right refs to
-the right FSM subscriptions to connect things together in the view
-code.
+In either case, once you've defined the logic, all that is left is to
+pass the right refs to the right FSM subscriptions to connect things
+together in the view code.
 
 For example, let's say you want `::workflow-b` to be a sub processes
 of `::workflow-a`. This could look something like:

@@ -49,9 +49,11 @@ Even if the entity has not actually been instantiated yet, the
 association is implicit. The semantics of uniqueness mean that there
 is no other entity in the program that can have the value `#uuid
 "bf8cc02d-271d-4779-843c-e3829f800cb6"` for the attribute
-`:cmp/uuid`. In this way, the value `[:cmp/uuid #uuid
+`:cmp/uuid`. In this way, the tuple `[:cmp/uuid #uuid
 "bf8cc02d-271d-4779-843c-e3829f800cb6]` can be used to uniquely
-identify or refer to that entity anywhere in the application.
+identify or refer to that entity anywhere in the application. This is
+important: it's the attribute-value pair, not the unique value alone,
+that makes a reference.
 
 With an understanding of references, we can turn our attention back to
 `with-ref`.
@@ -133,15 +135,18 @@ will be no cleanup.
 
 Cleanup behaviour is extensible, and specific to the unique attribute
 that participates in the reference. The default built-in behaviour is
-to remove any associated entity in the multi-model db. There are also
-special behaviours predefined for `:js/uuid` and `:el/uuid`
-references, which is discussed in more detail in the [[Mutable State]]
-document. Also, see the [[Advanced Usage]] document for how to extend
-your own cleanup methods.
+to remove any associated entity from the db. There are also special
+behaviours predefined for `:js/uuid` and `:el/uuid` references, which
+is discussed in more detail in the [[Mutable State]] document. Also,
+see the [[Advanced Usage]] document for how to extend your own cleanup
+methods.
 
 References that were _not_ created by any `with-ref` are never cleaned
-up and considered _persistent_. You can force `with-ref` to create
-_only_ persistent refs using the `:persist` option:
+up and considered _persistent_. For example, any references that you
+receive from a remote data source will be persistent.
+
+You can force a `with-ref` to create _only_ persistent refs using the
+`:persist` option:
 
 ```clj
 (f/with-ref {:cmp/uuid [player/self]
@@ -399,13 +404,13 @@ And because they are simply unique ids, they can be used almost
 anywhere, not just for graph data and queries.
 
 This exact principle that works with references to app state, can be
-applied to [[references to mutable JS objects or DOM elements|Mutable
-State]]. In fact, most aspects of your component API will benefit from
-this kind of `with-ref` parameterization. Obviously there is still a
-place for regular inline parameters, like setting a feature flag on a
-component, or a declarative spec. But lifecycle management and
-resource access (immutable or mutable) are typically what drive API
-complexity.
+applied to [[references to mutable JS objects or DOM elements|Mutable State]].
+In fact, most aspects of your component API will benefit
+from this kind of `with-ref` parameterization. Obviously there is
+still a place for regular inline parameters, like setting a feature
+flag on a component, or a declarative spec. But lifecycle management
+and resource access (immutable or mutable) are typically what drive
+API complexity.
 
 Reinforcing just how helpful `with-ref` can be for API design, is the
 powerful debugging paradigm that emerges almost for free with the use
@@ -425,8 +430,8 @@ that all the design patterns that use `with-ref` work out of the box:
 - `:el/uuid` for DOM element references
 
 But you might end up defining your own. In fact you almost certainly
-will for your domain data. See the [[Configuration]] for how to do
-this.
+will for your domain data. See the [[Configuration]] document for how
+to do this.
 
 Just keep in mind that the debugger was implemented using the default
 set of unique attributes. Therefore _when loaded_, the debugger will
@@ -461,10 +466,10 @@ Warning: The same with-let is being used more than once in the same reactive con
 
 This warning only happens under a couple of specific scenarios, so you
 could skip this section and come back to it later if you encounter
-it. Just know that it is not a harmless warning. Its presence
-indicates that one or more `with-ref`s/`with-let`s have likely
-produced _identical_ values even thought that was likely not the
-intent.
+it. Just know that it is _not_ a harmless warning. Its presence
+indicates that one or more `with-ref`s or `with-let`s have likely
+produced _identical_ references or values even thought that was
+probably not the intent.
 
 Anyways, let's break this down:
 
