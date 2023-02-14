@@ -28,8 +28,11 @@ to use Reflet's synchronous and asynchronous test fixtures:
      ...)))
 ```
 
-There are lots of good usage examples in the `reflet.core-test` and
-`reflet.fsm-test` namespaces.
+There are lots of good usage examples in the
+[`reflet.core-test`](https://github.com/zalky/reflet/blob/main/test/clojure/reflet/core_test.cljs)
+and
+[`reflet.fsm-test`](https://github.com/zalky/reflet/blob/main/test/clojure/reflet/fsm_test.cljs)
+namespaces.
 
 ## References and Reactive Context
 
@@ -47,8 +50,7 @@ context:
 1. All references created by `with-ref` are _persistent_, not
    transient
 
-2. There is no lifecycle cleanup for components, `with-ref`
-   references, or FSMs
+2. There is no `with-ref` lifecycle cleanup
    
 In the rare case when you really need to generate transient refs in
 unit tests, for example testing the properties of references, there is
