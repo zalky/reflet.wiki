@@ -237,10 +237,42 @@ contexts to transparently extend components with respect to:
 1. Resource access
 2. Lifecycle management
 
-The way that `with-ref` behaves with respect to these two things leads
-to excellent APIs and highly extensible components. However, to see
-why, we need to dig a bit deeper into references, `with-ref`, and
-application design.
+These two things are what typically drive complexity in large apps,
+and `with-ref` provides a great story for both.
+
+At a high level the conversation between `with-ref`s in the component
+hierarchy goes something like this:
+
+1. Child component `with-ref`: _"I declare references `A`, `B`, and
+   `C`. This is everything I need to function. I'm in charge of `A`,
+   `B`, and `C` and will manage lifecycle behaviours, like cleanup."_
+
+2. Then a parent `with-ref` says to the child: _"No, I declare `A`, so
+   I can extend some behaviour. I will _pass_ you (the child) `A`, so
+   we are working with the same `A`."_
+
+3. Child to parent: _"Fine, I can work with your `A` **exactly** as I
+   did before, but now you're in charge of `A` and its lifecycle."_
+
+4. Parent to child: _"Works for me, you don't know when I'm done with
+   `A` anyways."_
+
+<p align="center">
+    <img src="https://i.imgur.com/ONFywuV.jpg" title="zalky" align="center" width="1000"/>
+</p>
+
+In this way, responsibility for things declared by `with-ref` can be
+lifted up to a parent context, while all children will continue to
+behave transparently just as they did before. This works across all
+the facets of your application: component state, domain state, mutable
+JS objects, or DOM nodes, anything you want to reference or access.
+
+This makes components highly extensible, while at the same time
+requiring very little consideration about _how_ a component might be
+extended. `with-ref` does all the work.
+
+To gain a deeper understanding, let's dig a bit deeper into
+references, `with-ref`, and application design.
 
 ---
 
