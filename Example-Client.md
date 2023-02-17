@@ -40,16 +40,18 @@ The debugger SASS is compiled to CSS and bundled in the
 `reflet.css.bundled/css` var as part of the library.
 
 If you are developing _on_ Reflet, specifically the debugger, and you
-want to see live changes as you edit SASS, you will also need to start
-the CSS bundler:
+want to see live changes as you edit SASS, you will probably want to
+start both the SASS watcher, which compiles SASS to CSS targets, and
+the CSS bundler, which bundles the generated CSS targets into the
+debugger compiled source:
 
 ```sh
-clojure -X:sass/bundle
+clojure -X:sass/target:css/bundle
 ```
 
-However, take care when you have this bundler running. If you attempt
-something like an interactive git rebase, the bundler might detect
-changes to the SASS, and automatically inject them into
+However, take care when you have the CSS bundler running. If you
+attempt something like an interactive git rebase, the bundler might
+detect changes to the SASS, and automatically inject them into
 `reflet.css.bundle/css`, thereby creating unnecessary conflicts. First
 stop the bundler before proceeding with a rebase.
 
