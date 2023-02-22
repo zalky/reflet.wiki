@@ -54,18 +54,28 @@ The entry point to Reflet is the `with-ref` macro:
 ```
 
 The `with-ref` macro generates unique references that can be used as
-ids or names almost anywhere in your Re-frame application. Here we
-generate three, and pass the `self` reference to both the
-`::graph-query` subscription and the dispatched `::toggle` event. The
-reference will look something like:
+ids or names almost anywhere in your Re-frame application. This
+instance generates three references, and injects them `:in` the
+`props` map at the `:widget/self`, `:widget/obj`, and `:widget/el`
+attributes. It also exposes local bindings to the references. The
+semantics are almost the inverse of Clojure map destructuring.
+
+The references will look something like:
 
 ```clj
 [:cmp/uuid #uuid "bf8cc02d-271d-4779-843c-e3829f800cb6"]
+[:js/uuid #uuid "3e57d7a2-9148-47b0-81b8-950ed11f74d0"]
+[:el/uuid #uuid "8f4549c8-20de-4c37-a4ec-6072b40e512f"]
 ```
 
 Both the unique attribute and the value type are configurable. There's
-more about references in the [[References and Application Design]]
-document.
+a more detailed account of the `with-ref` macro in the [[References
+and Application Design]] document.
+
+But once you have your references you can use them anywhere in your
+application, and with the other features of Reflet. Above, `widget`
+passes the `self` reference to both the `::graph-query` subscription
+and the dispatched `::toggle` event.
 
 In the `::toggle` event handler, the `self` reference is then used to
 update the associated graph entity in the db:
@@ -97,8 +107,9 @@ associative operations with graph ones:
         (assoc ::flag true))))
 ```
 
-The [[Multi Model DB]] document describes the mutation API in more
-detail.
+This makes it really easy to update existing Re-frame handlers to
+support graph mutations. The [[Multi Model DB]] document describes the
+mutation API in more detail.
 
 On the query side, we define a `::graph-query` pull subscription
 to return data from the graph entity referenced by `self`:
@@ -196,8 +207,9 @@ the [[Finite State Machines]] document.
 
 In addition to FSMs, stateful JS interop or DOM manipulations can be
 made simpler by using references to access mutable state. Recall that
-besides the `self` reference, the `with-ref` in our widget component
-created two other references.
+besides the `:widget/self` reference, the `with-ref` in our widget
+component created two other references: `:widget/obj` and
+`:widget/el`.
 
 These can be used in interop methods to register and retrieve mutable
 state:
@@ -207,7 +219,7 @@ state:
 
 (defn create-js-obj
   ;; Creates and registers a JS Object
-  [{el-ref  :widget/el
+  [{el-ref  :widget/el                       ; Get our references from props
     obj-ref :widget/obj}]
   (let [config #js {:config :opt}
         dom-el (i/grab el-ref)               ; Grab the DOM element
@@ -217,10 +229,10 @@ state:
 ;; elsewhere
 (defn update-js-obj
   ;; JS Object is retrieved and updated
-  [{obj-ref :widget/obj
+  [{obj-ref :widget/obj                      ; Get our reference from props
     data    :widget/data}]
   (when some-condition
-    (let [obj (i/grab obj-ref)]              ; Grab the JS object
+    (let [^js obj (i/grab obj-ref)]              ; Grab the JS object
       (.updateMethod obj data)
       ...)))
 ```
@@ -230,9 +242,9 @@ described in more detail in the feature documentation. But it is the
 humble reference that connects all the facets of your application
 together.
 
-This pays dividends not in the esoteric sense of a "unified approach",
-but specifically because of the way that `with-ref` allows parent
-contexts to transparently extend components with respect to:
+This pays dividends not just in the esoteric sense of a "unified
+approach", but specifically because of the way that `with-ref` allows
+parent contexts to transparently extend components with respect to:
 
 1. Resource access
 2. Lifecycle management
