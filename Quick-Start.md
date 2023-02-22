@@ -69,8 +69,8 @@ The references will look something like:
 ```
 
 Both the unique attribute and the value type are configurable. There's
-a more detailed account of the `with-ref` macro in the [[References
-and Application Design]] document.
+a more detailed account of the `with-ref` macro in the [[References and Application Design]]
+document.
 
 But once you have your references you can use them anywhere in your
 application, and with the other features of Reflet. Above, `widget`
