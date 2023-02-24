@@ -29,7 +29,7 @@ This document covers:
 - [Graph Mutations](#mutations)
   - [`mergen`](#mergen)
   - [`assoc-inn` and `update-inn`](#assoc-inn-update-inn)
-  - [`assocn`, `updaten`, and `updaten`](#assocn-updaten-dissocn)
+  - [`assocn`, `updaten`, and `dissocn`](#assocn-updaten-dissocn)
 - [DB `t` and Time Travel](#dbt)
 - [Limitations](#limitations)
 - [The `:reflet.core/with-ref` Coeffect](#with-ref-coeffect)
