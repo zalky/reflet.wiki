@@ -162,7 +162,7 @@ Let's add the year that the album was released:
 ```clj
 (f/reg-event-db ::add-year
   (fn [db [_ album-ref year]]
-    (db/assoc-inn [album-ref :kr.album/year] year)))
+    (db/assoc-inn db [album-ref :kr.album/year] year)))
 
 (f/disp [::add-year [:system/uuid #uuid "b"] "1967"])
 
