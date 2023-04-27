@@ -17,15 +17,16 @@ highly extensible components, and excellent APIs.
 Besides `with-ref`, Reflet also provides:
 
 1. Performant multi-model DB with graph queries and mutations
-2. Simple but powerful hierarchical FSMs
-3. JS and DOM interop utilities
-4. Novel API-driven visual debugging of complex apps (don't sleep on
+2. Data-driven descriptions: a new kind of polymorphic query
+3. Simple but powerful hierarchical FSMs
+4. JS and DOM interop utilities
+5. Novel API-driven visual debugging of complex apps (don't sleep on
    this!)
 
 And more!
 
 Reflet aims to be a natural progression on top of Re-frame to support
-complex, data driven requirements. In that sense, it is both easy to
+complex, data-driven requirements. In that sense, it is both easy to
 learn, but powerful. You could say it's sort of like Re-frame++ (or
 Fulcro for Re-frame). Its main design goals are:
 
@@ -39,7 +40,7 @@ Fulcro for Re-frame). Its main design goals are:
    excellent, pluggable APIs
 5. Makes very few assumptions about your application boundaries
 6. Performance and stability: Reflet has already been deployed in
-   complex, data driven production applications for 4+ years
+   complex, data-driven production applications for 4+ years
    (e.g. in Bioinformatics, Business analytics... )
 
 ## Installation
@@ -82,6 +83,7 @@ very good. Otherwise:
    - [[References and Application Design]]
    - [[Multi Model DB]]
    - [[Graph Queries]]
+   - [[Polymorphic Descriptions]]
    - [[Finite State Machines]]
    - [[Mutable State]]
    - [[Debugging]]
@@ -132,13 +134,30 @@ approach that does not require an extensive re-write.
 
 If you've used Datomic, Datascript, EQL or GraphQL, the semantics of
 Reflet's graph queries will be familiar. In fact, the Reflet query DSL
-is a variant of EQL grammar, excluding union queries (which could
-easily be supported based on demand, though there may be a better
-approach to polymorphism). A differential event sourcing algorithm
-drives fast, reactive graph queries that only update when
+is a variant of EQL grammar, with union queries replaced by the
+Reflet's polymorphic descriptions. A differential event sourcing
+algorithm drives fast, reactive graph queries that only update when
 necessary. Tens of thousands of query instances can exist at once,
 such that the browser's ability to render DOM nodes to the window is
 often a more likely bottleneck.
+
+### Polymorphic Descriptions
+
+EQL, GraphQL, and their variants provide a level of query polymorphism
+through a feature called [union
+queries](https://github.com/edn-query-language/eql#27-unions). Reflet
+provides a variant of union queries called _descriptions_ that
+enhances their expressiveness, extensibility, and re-use, especially
+when the data is deeper and more complex.
+
+Importantly, descriptions are defined _outside_ of the queries in
+which they will eventually participate. Each description is defined
+for a particular _context_, and can reference other contexts in its
+definition. What's more, everything from the polymorphic type
+hierarchies to the descriptions themselves can be defined as run-time
+data, providing a more data-driven experience. This is especially nice
+if your types and taxonomies reside in a remote ontology, schema, or
+knowledge representation layer.
 
 ### Finite State Machines
 
@@ -202,9 +221,7 @@ Oh, and of course the debugger was written entirely using Reflet.
 The following features have been mapped out, but are currently in the
 backlog until demand for them materializes:
 
-1. Union Queries, or a better, more data-driven approach to
-   polymorphism
-2. Canonicalization of unique references
+1. Canonicalization of unique references
 
 ## Getting Help
 

@@ -675,6 +675,6 @@ the nature of the collection type.
 
 ---
 
-**Next**: [[Finite State Machines]]
+**Next**: [[Polymorphic Descriptions]]
 
 **Home**: [[Home]]

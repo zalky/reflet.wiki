@@ -1,18 +1,32 @@
 
-Reflet configuration is fairly straight forward. A fully functioning
-system, minus the debugger, can be configured in a single event.
+Reflet configuration can be outlined as such:
 
-At minimum this event must provide the Reflet graph db with a set of
+1. [Minimum Config](#minimum)
+2. [Options](#options)
+3. [Descriptions](#desc)
+4. [Development and Production Builds](#builds)
+5. [Debugger](#debugger)
+6. [React Peer Dependency](#react)
+
+## Minimum Config <a name="minimum"></a>
+
+A fully functioning system, minus the debugger, can be configured in a
+single event:
+
+```clj
+(require '[reflet.core :as f])
+
+(f/disp-sync [::f/config])
+```
+
+At minimum this event provides the Reflet graph db with a set of
 unique attributes (see the [[References and Application Design]] and
 the [[Multi Model DB]] documents to see what unique attributes are and
 how they are used).
 
-Reflet already provides an event handler that does this,
-`:reflet.core/config`. This handler also exposes some other
-configuration options. This event _must_ be processed before any graph
-db operations occur, or any graph pull subscriptions are created.
-
-A typical hot-reloadable development setup might look like:
+This event _must_ be processed before any graph db operations occur,
+or any graph pull subscriptions are created. A typical hot-reloadable
+development setup might look like:
 
 ```clj
 (ns my.client
@@ -36,13 +50,10 @@ A typical hot-reloadable development setup might look like:
   (render!))                          ; <- then the application runs
 ```
 
-The key is the `(f/disp-sync [::f/config])` call. This is all you need
-to get started.
+## Options <a name="options"></a>
 
-## More Options
-
-If you need something beyond the default options, you can pass a
-config map to the Reflet `::f/config` event:
+If you need something beyond the defaults, you can pass a config map
+to the Reflet's `::f/config` event:
 
 ```clj
 (f/disp-sync [::f/config
@@ -55,11 +66,10 @@ config map to the Reflet `::f/config` event:
 The currently available options are:
 
 - **`:id-attrs`**: _[optional]_ A set of unique id attributes that
-  configure the graph db. The graph db will not work without one. A
-  default set is provided by `reflet.db/default-unique-attributes`. If
-  the debugger is enabled, this default set will always be included to
-  support the debugger implementation, in addition to any you define
-  using this option.
+  configure the graph db. A default set is provided by
+  `reflet.db/default-unique-attributes`. If the debugger is enabled,
+  this default set will always be included to support the debugger
+  implementation, in addition to any you define using this option.
 
 - **`:dispatch`**: _[optional]_ Dispatches an asynchronous event
   immediately after configuration
@@ -79,44 +89,23 @@ The currently available options are:
   captured by the debugger panels, default is 50
 
 - **`:debug-hotkey`**: _[optional]_ Sets the debugger hotkey
-  character, which when combined with Ctrl, toggles the debugger
-  `with-ref` marks. Default is `\j`, which means you would press
-  `Ctrl + J` to toggle the debugger overlay.
+  character, which when combined with Ctrl, toggles the purple
+  debugger `with-ref` marks. The default is `\j`, which means you
+  would press `Ctrl + J` to toggle the debugger overlay.
 
-Of course you can define your own configuration handler in place of
-`:reflet.core/config`, however _at minimum_ it must configure the db
+If you need, you can also define your own configuration handler in
+place of `::f/config`, however _at minimum_ it must configure the db
 with a set of unique attributes:
 
 ```clj
-(require '[reflet.db :as db])
+(require '[reflet.core :as f]
+         '[reflet.db :as db])
 
-(f/reg-event-db ::config-default
-  ;; Configured with the default set of unique attributes defined
-  ;; in reflet.db/default-unique-attributes
-  (fn [db _]
-    (db/new-db db)))
-
-;; or
-
-(f/reg-event-db ::config
+(f/reg-event-db ::my-config
   ;; Configured with a custom set of unique attributes
   (fn [db _]
     (db/new-db db #{:kr.domain/uuid :system/uuid :view/uuid :js/uuid}))
 ```
-
-### Development and Production Builds
-
-The example client extends the basic example described in this
-document to generate two builds:
-
-1. Development build: contains Reflet debugger and Re-frame-10x
-2. Production build: no debugger or Re-frame-10x
-
-The relevant files would be:
-
-- [`client_dev.cljs`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client_dev.cljs)
-- [`client.cljs`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client.cljs)
-- [`shadow-cljs.edn`](https://github.com/zalky/reflet/blob/main/shadow-cljs.edn)
 
 ### SLF4J Warnings
 
@@ -138,26 +127,54 @@ in your dependencies, for example:
 {org.slf4j/slf4j-nop {:mvn/version "2.0.6"}}
 ```
 
+## Descriptions <a name="desc"></a>
+
+Reflet's polymorphic descriptions should work with the minimum
+config. However, if you dispatch an additional configuration event,
+`:reflet.core/config-desc`, you get some extra features:
+
+1. Polymorphic type hierarchies
+2. Prefers tables
+3. Customizable type attributes (if you're using the descriptions
+   feature you'll almost certainly want to override Reflet's default
+   `:kr/type` type attribute)
+4. Removal of stale definitions when hot-reloading code
+
+See the sections on
+[Configuration](https://github.com/zalky/reflet/wiki/Polymorphic-Descriptions#data)
+and
+[Hot-Reloading](https://github.com/zalky/reflet/wiki/Polymorphic-Descriptions#hot-reloading)
+in the [[Polymorphic Descriptions]] document for more details on where
+and how to dispatch this event.
+
+## Development and Production Builds <a name="builds"></a>
+
+The example client extends the code seen above to generate two builds:
+
+1. Development build: contains Reflet debugger and Re-frame-10x
+2. Production build: no debugger or Re-frame-10x
+
+The relevant files would be:
+
+- [`client_dev.cljs`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client_dev.cljs)
+- [`client.cljs`](https://github.com/zalky/reflet/blob/main/client/clojure/reflet/client.cljs)
+- [`shadow-cljs.edn`](https://github.com/zalky/reflet/blob/main/shadow-cljs.edn)
+
 ## Debugger
 
 The debugger is not included in the application target by default. To
 use it, there are two steps:
 
-1. Include the `reflet.debug.preload` namespace in your build
-   configuration.
+1. Include the `reflet.debug.preload` namespace in your development
+   build configuration.
 
 2. Call the debugger render method to mount it to the DOM.
-
-Note: the debugger implementation uses the default set of unique
-attributes in `reflet.db/default-unique-attributes`. If you have the
-debugger enabled, it will always ensure these are included in addition
-to any you may have defined.
 
 ### Preload Namespace
 
 If you're using [shadow-cljs](https://github.com/thheller/shadow-cljs)
-you can load the preload namespace similar to the Reflet example
-client:
+you can load the preload namespace just like Reflet's example
+[`shadow-cljs.edn`](https://github.com/zalky/reflet/blob/main/shadow-cljs.edn):
 
 ```clj
 {:builds {:dev {...
@@ -165,10 +182,6 @@ client:
                            :preloads [reflet.debug.preload]} ; <- here!
                 ...}}}
 ```
-
-See the example client's
-[`shadow-cljs.edn`](https://github.com/zalky/reflet/blob/main/shadow-cljs.edn)
-file for both development and production configurations.
 
 If you're using
 [lein-cljsbuild](https://github.com/emezeske/lein-cljsbuild), you
@@ -199,10 +212,12 @@ namespaces. Read their respective documentations to learn how.
 
 ### Render the Debugger
 
-Beyond the preload, you also have to mount the debugger onto the
-DOM. **Specifically this needs to happen _after_ any call to
-`(re-frame.core/clear-subscription-cache!)`**. So the hot-reloadable
-setup above could be modified like so:
+Besides the preload, you also have to mount the debugger onto the DOM.
+
+**Important: this needs to happen _after_ any call to
+`(re-frame.core/clear-subscription-cache!)`**.
+
+So the hot-reloadable setup above could be modified like so:
 
 ```clj
 (ns my.client
@@ -231,8 +246,10 @@ setup above could be modified like so:
 ## React Peer Dependency <a name="react"></a>
 
 Like Re-frame itself, Reflet considers React a peer dependency, which
-means you need to make sure it is available. There are generally two
-ways to do this.
+means you need to make sure it is available. If you are already using
+Re-frame in your project you've probably already done this.
+
+Otherwise, there are generally two approaches.
 
 Either via `npm` and
 [shadow-cljs](https://github.com/thheller/shadow-cljs):
@@ -259,8 +276,15 @@ in your `deps.edn` to try it out:
 
 ```clj
 {:deps {io.zalky/reflet {:git/url "https://github.com/zalky/reflet.git"
-                         :git/sha "e67d4f8804c109868469d6e81ecd7184cf707575"}}
+                         :git/sha "b9298ec636b523f117ee127e842acb23f6a0bdbc"}}
 ```
+
+Note that the `dev` build might print some warnings that
+`reagent.dom/dom-node is deprecated` when compiling the CLJS target,
+and an also a warning that `ReactDOM.render is no longer supported in
+React 18.` in the browser console. This is from the `re-frame-10x`
+debugger. If you remove it from the build, everything should work
+without any warnings.
 
 ---
 
