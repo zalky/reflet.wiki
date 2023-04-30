@@ -63,7 +63,7 @@ player FSM in the example client:
 ```
 
 Each FSM represents a computation that is run against a graph entity
-in the db, which is determined by the `:ref` attribute. Here it is the
+in the db. The entity is determined by the `:ref` attribute, here the
 `self` reference. The entity may already exist before the FSM is
 started, and the data can represent anything: component local state,
 domain data, it really doesn't matter. If the entity does not exist,
@@ -74,9 +74,9 @@ no attribute is given, the default `:reflet.fsm/state` attribute is
 used. This means that more than one FSM instance can be started for
 any given `:ref`, by choosing different state attributes.
 
-This is in fact how the example audio player is implemented, where
-both `::selector-fsm` and `::player-fsm` use the same `self` reference
-but different attributes:
+This is in fact how the audio player is implemented in the example
+client, where both `::selector-fsm` and `::player-fsm` use the same
+`self` reference but different attributes:
 
 ```clj
 (fsm/reg-fsm ::selector-fsm
@@ -191,7 +191,7 @@ The considerations with this approach are:
    lifecycle
 
 3. The state of the FSM must be manually queried like any other
-   entity
+   piece of app state
 
 4. Only option in event handlers
 
@@ -571,21 +571,21 @@ event input signals or conditional clauses using references.
 
 ```clj
 (fsm/reg-fsm ::workflow-a
-  (fn [self-a other]
-    {:ref self-a
+  (fn [ref-a ref-b]
+    {:ref ref-a
      :or  ::step-1
-     :fsm {::step-1 {[::done other] ::done}
+     :fsm {::step-1 {[::done ref-b] ::done}
            ::done   nil}}))
 
 (fsm/reg-fsm ::workflow-b
-  (fn [self-b]
-    {:ref self-b
+  (fn [ref-b]
+    {:ref ref-b
      :or  ::step-1
-     :fsm {::step-1 {[::advance self-b] ::step-2}
-           ::step-2 {[::advance self-b] ::step-3}
-           ::step-3 {[::advance self-b] ::step-4}
-           ::step-4 {[::advance self-b] {:to       ::done
-                                         :dispatch [::done self-b]}}
+     :fsm {::step-1 {[::advance ref-b] ::step-2}
+           ::step-2 {[::advance ref-b] ::step-3}
+           ::step-3 {[::advance ref-b] ::step-4}
+           ::step-4 {[::advance ref-b] {:to       ::done
+                                        :dispatch [::done ref-b]}}
            ::done   nil}}))
 ```
 
@@ -597,10 +597,10 @@ events, `:pull` expressions, and the FSM `:ref` identities.
 There are generally two ways to create hierarchical relationships
 between FSMs:
 
-1. Connect a culminating `:dispatch` event from a child FSM to an
-   intermediary transition in the parent (as seen above)
-2. Use the `:pull` state of child FSM in a parent `:when` conditional
-   clause
+1. `:dispatch` an event in the clause of a child and match it against
+   a prefix in the parent (as seen above)
+2. Pass a child's reference to the `:pull` clause of the parent, and
+   then test it's state in the `:when` conditional
 
 The snippet above demonstrates the first approach. The full example in
 the

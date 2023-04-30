@@ -78,7 +78,7 @@ Consider a music catalog that consists of possibly nested entity maps:
 The db mutation function `db/mergen` writes entity transactions to the
 immutable `db`. It normalizes the nested entity maps, unifies by
 unique attribute references, and merges them with any matching
-entities that already exist in the db. The merge semantics are
+entities that are already stored. The merge semantics are
 `clojure.core/merge`, not `clojure.core/merge-with`, which has
 important implications for cardinality many attributes. Previous
 values are overwritten, not combined, just like you would expect with
@@ -113,13 +113,13 @@ like:
                              :kr/uri            "/audio/Miles Smiles - Footprints.mp3"}}}
 ```
 
-As you can see, the graph data is just a flat associative
-structure. Also, the _cardinality and data type_ of the join
-attributes `:kr.artist/albums`, `:kr.album/artist`, and
-`:kr.artist/tracks` has been preserved. It is up to you whether you
-want to use ordered types or not. Representing ordered graph data
-properly across application boundaries can be a pain, but at least
-here, isolated in Reflet, it is simple enough.
+As you can see, the entity maps are no longer nested. Also, the
+_cardinality and data type_ of the join attributes
+`:kr.artist/albums`, `:kr.album/artist`, and `:kr.artist/tracks` has
+been preserved. It is up to you whether you want to use ordered types
+or not. Representing ordered graph data properly across application
+boundaries can be a pain, but at least here, isolated in Reflet, it is
+simple enough.
 
 _All of the Reflet db mutation functions are pure_, and the `db` is
 just an immutable map, so we can freely interleave regular Clojure
@@ -402,7 +402,7 @@ unify more than one unique attribute reference to the same
 entity. Specifically, the following will have undefined behaviour:
 
 ```clj
-(f/disp [::f/config {:id-attrs #{:kr.unique/attr1 :kr.unique/attr2}}])
+(f/disp-sync [::f/config {:id-attrs #{:kr.unique/attr1 :kr.unique/attr2}}])
 
 (db/mergen db [{:kr.unique/attr1 #uuid "a"
                 :kr.unique/attr2 #uuid "b"}])
@@ -422,8 +422,8 @@ fairly easy to work around, even for complex applications.
 
 ## The `:reflet.core/with-ref` Coeffect <a name="with-ref-coeffect"></a>
 
-If you need to generate references directly _in_ your event handlers,
-do not use the `reflet.core/with-ref` macro, `reflet.db/random-ref` or
+If you need to generate references in your event handlers, do not use
+the `reflet.core/with-ref` macro, `reflet.db/random-ref` or
 `cljs.core/random-uuid` directly. In order to keep your event handlers
 pure, use the `:reflet.core/with-ref` coeffect:
 

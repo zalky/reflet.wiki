@@ -4,7 +4,7 @@
 At the core of Reflet is the `with-ref` macro. The `with-ref` macro
 creates references that can be used as unique identifiers anywhere in
 your application. References, also referred to as "idents" in Datomic
-and EQL, are two element tuples containing a unique attribute, and a
+and EQL, are two element tuples containing a unique attribute and a
 unique value:
 
 ```clj
@@ -31,7 +31,7 @@ attributes is defined via a configuration map when you first
 initialize the Reflet db. See the [[Configuration]] document for more
 details.
 
-Once an attribute has been configured for graph data, these
+Once a unique attribute has been configured for graph data, these
 references implicitly assert the existence of one and only one
 associated entity that also contains that same attribute-value pair:
 
@@ -41,7 +41,7 @@ associated entity that also contains that same attribute-value pair:
 ;; <=>
 
 {:cmp/uuid       #uuid "bf8cc02d-271d-4779-843c-e3829f800cb6"
- :kr/name        "Entity"
+ :kr/name        "Name"
  :kr/description "Other data"}
  ```
 
@@ -50,10 +50,10 @@ association is implicit. The semantics of uniqueness mean that there
 is no other entity in the program that can have the value `#uuid
 "bf8cc02d-271d-4779-843c-e3829f800cb6"` for the attribute
 `:cmp/uuid`. In this way, the tuple `[:cmp/uuid #uuid
-"bf8cc02d-271d-4779-843c-e3829f800cb6]` can be used to uniquely
-identify or refer to that entity anywhere in the application. This is
-important: it's the attribute-value pair, not the unique value alone,
-that makes a reference.
+"bf8cc02d-271d-4779-843c-e3829f800cb6]` can be used to uniquely refer
+to that entity anywhere in the application. This is important: it's
+the attribute-value pair, not the unique value alone, that makes a
+reference.
 
 With an understanding of references, we can turn our attention back to
 `with-ref`.
@@ -100,7 +100,7 @@ have _at least_ the following attributes:
 These references will be merged with any other values that are passed
 in as props. If the props map already contains values at a binding
 attribute, say `:player/el`, then `with-ref` will _not_ generate a new
-reference or overwrite the existing value.
+reference or overwrite the existing value:
 
 ```clj
 {:player/self    [:cmp/uuid #uuid "bf8cc02d-271d-4779-843c-e3829f800cb6"]
@@ -110,42 +110,48 @@ reference or overwrite the existing value.
  :so/was-i       :but-not-a-reference}
 ```
 
-This is especially important in a reactive component context, where
-`with-ref` makes a distinction between two types of references:
+This is especially important in a React component context.
 
-1. External references that are passed in with props
-2. Newly created references that `with-ref` adds to props
+### Reactive Cleanup
 
-Any newly created references are considered _local in scope_ to the
-`with-ref` reactive context, and will be cleaned up once its related
-component is unmounted. These references will be marked as `:transient
-true` via metadata.
+When used in a React component `with-ref` makes a distinction between
+two types of references:
 
-Any external references that are passed in via props are considered
-_external in scope_ to the `with-ref` reactive context, and will be
-left alone during component unmount.
+1. Newly created references that `with-ref` adds to props:
 
-Or summed up in a single statement: **each `with-ref` is responsible
-only for the _new_ transient references that it creates, and for
-cleaning them up when its associated component unmounts.**
+   These are considered _local in scope_ to the `with-ref` reactive
+   context, and will be _cleaned up_ once its related component is
+   unmounted. These references will also be marked as `:transient
+   true` via metadata.
 
-`with-ref` can also be used outside of a reactive context, in tests or
-the REPL for example, but the refs will not be transient, and there
+2. External references that are passed in with props:
+
+   These are considered _external in scope_ to the `with-ref` reactive
+   context, and will be left alone during component unmount.
+
+Or summed up in a single statement:
+
+> **Each `with-ref` is responsible only for the _new_ transient
+references that it creates, and for cleaning them up when its
+associated component unmounts.**
+
+`with-ref` can also be used outside of a reactive context, for example
+in tests or in the REPL, but the refs will not be transient, and there
 will be no cleanup.
 
-Cleanup behaviour is extensible, and specific to the unique attribute
-that participates in the reference. The default built-in behaviour is
-to remove any associated entity from the db. There are also special
+Cleanup behaviour is specific to the unique attribute that
+participates in the reference. The default built-in behaviour is to
+remove any associated entity from the db. There are also special
 behaviours predefined for `:js/uuid` and `:el/uuid` references, which
-is discussed in more detail in the [[Mutable State]] document. Also,
-see the [[Advanced Usage]] document for how to extend your own cleanup
-methods.
+is discussed in more detail in the [[Mutable State]] document. See the
+[[Advanced Usage]] document for how to extend your own cleanup methods
+for other attributes.
 
-References that were _not_ created by any `with-ref` are never cleaned
-up and considered _persistent_. For example, any references that you
-receive from a remote data source will be persistent.
+References that were _not_ created by _any_ `with-ref` are never
+cleaned up and considered _persistent_. For example, any references
+that you might receive from a remote data source will be persistent.
 
-You can force a `with-ref` to create _only_ persistent refs using the
+You can force a `with-ref` to create _persistent_ refs using the
 `:persist` option:
 
 ```clj
@@ -155,11 +161,10 @@ You can force a `with-ref` to create _only_ persistent refs using the
   ...)
 ```
 
-This `with-ref` will never clean up the `:player/self` ref, even if it
-was the one that created it. On the other hand, if the reference was
-created by some _other_ `with-ref`, and passed into this one, then the
-`:persist true` here has no affect on that reference. If that external
-reference was transient, _this_ `with-ref` could not turn it
+Even if this `with-ref` creates the `:player/self` ref, it will never
+be cleaned up. On the other hand, `:persist true` has no affect on
+already existing references that are _passed in_ to the `with-ref`. If
+an external reference is transient, _this_ `with-ref` cannot turn it
 persistent.
 
 There is also a `:meta` option that can be used to attach arbitrary
@@ -178,10 +183,12 @@ with `reflet.db/ref-meta`:
 ```
 
 Again, any external references that are passed into this `with-ref`
-will not have their metadata changed.
+cannot have their metadata changed.
 
 **Remember**: each `with-ref` is _only_ responsible for the new
 references that _it_ creates.
+
+### Bindings
 
 In addition to adding references to props, `with-ref` will expose
 local bindings for each of the declared references, whether they were
@@ -337,6 +344,8 @@ that connect your application together. Combined with the semantics of
 `with-ref` behaviour, this encourages pluggable components and
 excellent APIs.
 
+### Extending Components
+
 To see this more clearly, consider how a parent component might extend
 the functionality of `player`:
 
@@ -356,43 +365,39 @@ the functionality of `player`:
 Here, the parent component _also_ asserts the `:player/self` ref in
 `props`, and then passes those `props` along to the child
 component. But now, the parent `with-ref` is in control of the ref
-lifecycle, because that's where the ref was created. In the child
-component nothing changes, but because the ref is passed in, when
+lifecycle, because that's where the ref was created. The child works
+exactly like it did before, but because the ref is passed in, when
 `player` unmounts it does not cleanup `:player/self`. This way the
-parent `extended-player` retains access to any referenced resource
-until the parent is unmounted.
+parent `extended-player` retains access to any referenced resource.
 
 In essence, responsibility for the thing being referenced by
 `:player/self` is "lifted" up to the parent context, where the parent
-extends the functionality of `player`. The `player` component however,
-will transparently work exactly as it did before, because it doesn't
-really care about where the `:player/self` ref came from. As long as
-it has one, the implementation will work.
-
-This way of extending components can be repeated over and over in
-contexts higher up the component hierarchy, even though we really
+extends the functionality of `player`. This pattern can be repeated
+over and over higher up the component hierarchy, even though we really
 didn't design `extended-player` or `player` with this in
 mind. `with-ref` does all the work, and the child components will
-function transparently exactly as they did before.
+continue to function transparently.
 
 Does this mean that _every_ ref declared in a `with-ref` becomes part
 of the component's public API? Well, it's up to you. You can isolate
-some or all of the references by writing a `with-ref` with either _no_
-`:in props` binding, or a _different_ `:in props` binding symbol:
+some or all of the references by writing a `with-ref` with either a
+_different_ `:in props` binding symbol, or _no_ props binding symbol
+at all:
 
 ```clj
 (defn player
   [props]
   (f/with-ref {:cmp/uuid [player/self]
-               :el/uuid  [player/el]}        ; Private since no props binding
+               :el/uuid  [player/el]
+               :in       props}              ; Public props, part of component API
     (f/with-ref {:js/uuid [player/context player/source]
-                 :in      props-private}     ; Private with different props binding
-      [:div ... (merge props props-private)])))
+                 :in      props-private}     ; Private with different props binding symbol
+      ...
+      [child-component (merge props props-private)])))
 ```
 
-As defined above, both `with-ref`s will always generate their own
-references no matter what is passed in via the component `props`, and
-no parent context can "lift" control of those refs.
+Since no references are ever passed into the inner `with-ref`, no
+parent context can "lift" control of the refs in `private-props`.
 
 Ultimately there are two big benefits that this seemingly simple macro
 brings:
@@ -400,43 +405,40 @@ brings:
 1. Resource access
 2. Transparent lifecycle management
 
-And because they are simply unique ids, they can be used almost
+And because they are just unique ids, they can be used almost
 anywhere, not just for graph data and queries.
 
 This exact principle that works with references to app state, can be
 applied to [[references to mutable JS objects or DOM elements|Mutable State]].
 In fact, most aspects of your component API will benefit
-from this kind of `with-ref` parameterization. Obviously there is
-still a place for regular inline parameters, like setting a feature
-flag on a component, or a declarative spec. But lifecycle management
-and resource access (immutable or mutable) are typically what drive
-API complexity.
+from this kind of `with-ref` parameterization.
 
 Reinforcing just how helpful `with-ref` can be for API design, is the
 powerful debugging paradigm that emerges almost for free with the use
 of `with-ref`. See the [[Debugging]] document for more info.
 
-## Attributes
+## Data Attributes
 
-When it comes to regular and unique attributes, Reflet is agnostic
-about how you model your data. However, one recommendation is to use
-distinct sets of attributes between your component local state and
-domain data. Reflet provides a default set of unique attributes so
-that all the design patterns that use `with-ref` work out of the box:
+When it comes to data attributes Reflet is agnostic about how you
+model your data. However, one recommendation is to use distinct sets
+of attributes between your component local state and domain data.
+
+Reflet provides a default set of unique attributes so that all the
+design patterns that use `with-ref` work out of the box:
 
 - `:system/uuid` for domain data
 - `:cmp/uuid` for component local state
 - `:js/uuid` for JS Object references
 - `:el/uuid` for DOM element references
 
-But you might end up defining your own. In fact you almost certainly
-will for your domain data. See the [[Configuration]] document for how
-to do this.
+But you might end up defining your own, almost certainly for your
+domain data. See the [[Configuration]] document for how to define your
+own unique attributes.
 
 Just keep in mind that the debugger was implemented using the default
-set of unique attributes. Therefore _when loaded_, the debugger will
-always add the default set to any set that you define in order to
-support its implementation.
+set. Therefore _when loaded_, the debugger will always add those
+attributes to any set that you define in order to support its
+implementation.
 
 Another point about attributes: most of the documentation uses
 keywords for attributes. Of course if you're integrating with anything
@@ -455,10 +457,10 @@ either.
 
 ## Same `with-let` Usage and Warnings
 
-`with-ref` uses the Reagent `reagent.core/with-let` macro under the
-hood, and many of the same usage semantics also apply. This section
-explains the meaning behind the following warning, and how to avoid
-it:
+`with-ref` leverages the Reagent `reagent.core/with-let` macro under
+the hood, and so many of the same usage semantics also apply. This
+section explains the meaning behind the following warning, and how to
+avoid it:
 
 ```
 Warning: The same with-let is being used more than once in the same reactive context.
@@ -466,10 +468,10 @@ Warning: The same with-let is being used more than once in the same reactive con
 
 This warning only happens under a couple of specific scenarios, so you
 could skip this section and come back to it later if you encounter
-it. Just know that it is _not_ a harmless warning. Its presence
-indicates that one or more `with-ref`s or `with-let`s have likely
-produced _identical_ references or values even thought that was
-probably not the intent.
+it. Just know that while this is a warning, it is _not_ harmless! Its
+presence indicates that one or more `with-ref`s or `with-let`s have
+likely produced _identical_ references or values even thought that was
+not the intent.
 
 Anyways, let's break this down:
 
