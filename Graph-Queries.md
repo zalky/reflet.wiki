@@ -2,9 +2,9 @@
 There is a single function `reflet.core/reg-pull` for defining
 reactive graph queries. This function supports a subset of the
 [EQL](https://github.com/edn-query-language/eql) spec, with union
-queries replaced by the Reflet's polymorphic descriptions. It also
-supports a couple of other extensions beyond EQL. Much of this will be
-familiar to anyone who has used Datomic pull syntax.
+queries replaced by the Reflet's [[polymorphic descriptions|Polymorphic Descriptions]].
+It also supports a couple of other extensions beyond EQL. Much of this
+will be familiar to anyone who has used Datomic pull syntax.
 
 To summarize, `reg-pull` supports the following operations:
 

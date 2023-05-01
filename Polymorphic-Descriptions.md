@@ -214,7 +214,7 @@ Reflet replaces union queries with polymorphic descriptions:
 (f/reg-desc [::timeline :kr.type/performance]
   [:kr/name
    :kr/location
-   {kr/artist [:kr/name :kr/socials]}
+   {:kr/artist [:kr/name :kr/socials]}
    {:kr/time ::timeline}])
 ```
 
@@ -530,7 +530,7 @@ Also keep in mind that `::f/config-desc` will `assoc` in the new data,
 which is effectively a _reset_. If you want _update_ or _merge_
 behaviour, just define your own version of `::f/config-desc`.
 
-#### Type Attributes
+#### Context Specific Type Attributes
 
 Recall that until now all our examples have assumed the entity's type
 could be found at the `:kr/type` attribute. The `:type-attrs` map seen
