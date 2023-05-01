@@ -2,9 +2,10 @@
 EQL, GraphQL, and their variants provide a level of query polymorphism
 through a feature called [union
 queries](https://github.com/edn-query-language/eql#27-unions). Reflet
-introduces a new variant of union queries called _descriptions_ to
+introduces a new variant of polymorphic query called _descriptions_ to
 address some of the challenges with union queries, as well as realize
-additional benefits. Reflet's descriptions are:
+additional benefits. With respect to union queries Reflet's
+descriptions are:
 
 1. More expressive, extensible, and re-usable
 2. More suitable for complex data
@@ -25,8 +26,8 @@ This document covers the following:
 
 If you are not already familiar with declarative pull queries, you
 might consider reading the [EQL
-spec](https://github.com/edn-query-language/eql) or the Reflet [[Graph
-Queries]] document first.
+spec](https://github.com/edn-query-language/eql) or the Reflet [[Graph Queries]]
+document first.
 
 If you are already familiar with union queries and their pain points,
 you could skip right to the section on [Polymorphic

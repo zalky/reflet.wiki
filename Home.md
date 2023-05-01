@@ -146,9 +146,9 @@ often a more likely bottleneck.
 EQL, GraphQL, and their variants provide a level of query polymorphism
 through a feature called [union
 queries](https://github.com/edn-query-language/eql#27-unions). Reflet
-provides a variant of union queries called _descriptions_ that
-enhances their expressiveness, extensibility, and re-use, especially
-when the data is deeper and more complex.
+provides a new variant of polymorphic query called _descriptions_ that
+enhances expressiveness, extensibility, and re-use, especially when
+the data is deeper and more complex.
 
 Importantly, descriptions are defined _outside_ of the queries in
 which they will eventually participate. Each description is defined
