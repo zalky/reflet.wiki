@@ -130,7 +130,7 @@ needs. This is especially useful if you already have a complex app
 that could benefit from a graph data model, but you want a minimalist
 approach that does not require an extensive re-write.
 
-### Queries
+### Graph Queries
 
 If you've used Datomic, Datascript, EQL or GraphQL, the semantics of
 Reflet's graph queries will be familiar. In fact, the Reflet query DSL
