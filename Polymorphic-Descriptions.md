@@ -505,14 +505,14 @@ event:
 ```clj
 (require '[reflet.core :as f])
 
-(f/disp [::f/config-desc
-         {:hierarchy    [[:my.type/developer
-                          :my.type/designer
-                          :my.type/sys-ops] :my.type/person]
-          :prefers      [[:my.context/b :my.type/person] [:my.context/a :my.type/developer]]
-          :type-attrs   {:default      :my/type
-                         :my.context/b :my.context-specific-attr/type}
-          :descriptions {[:my/context :my.type/person] [:my/attr1 :my/attr2]}}])
+(f/disp-sync [::f/config-desc
+              {:hierarchy    [[:my.type/developer
+                               :my.type/designer
+                               :my.type/sys-ops] :my.type/person]
+               :prefers      [[:my.context/b :my.type/person] [:my.context/a :my.type/developer]]
+               :type-attrs   {:default      :my/type
+                              :my.context/b :my.context-specific-attr/type}
+               :descriptions {[:my/context :my.type/person] [:my/attr1 :my/attr2]}}])
 ```
 
 This event will take the data, convert any vectorized hierarchies or
