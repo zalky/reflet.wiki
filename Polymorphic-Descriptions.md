@@ -499,10 +499,12 @@ in the Reflet db:
 3. Prefers table:   `:reflet.db/prefers`
 4. Type attributes: `:reflet.db/type-attrs`
 
-To configure this data, Reflet provides a built-in `::f/config-desc`
+To configure this data, Reflet provides a built-in `:reflet.core/config-desc`
 event:
 
 ```clj
+(require '[reflet.core :as f])
+
 (f/disp [::f/config-desc
          {:hierarchy    [[:my.type/developer
                           :my.type/designer
